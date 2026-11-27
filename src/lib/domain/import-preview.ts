@@ -1,4 +1,5 @@
 import type { CurriculumCatalog } from "@/lib/curriculum";
+import { computeXpBreakdown } from "@/lib/domain/gamification";
 import { getModuleSnapshot, getProjectSnapshot } from "@/lib/domain/progress";
 import {
   DEFAULT_WEEKLY_TARGET_HOURS,
@@ -36,46 +37,6 @@ function roundAggregatePct(fraction: number): number {
 
 function roundHours(minutes: number): number {
   return Math.round((minutes / 60) * 100) / 100;
-}
-
-/**
- * Deterministic XP computation matching data-model.md Section 5.1.
- */
-function computeDerivedXp(
-  catalog: CurriculumCatalog,
-  state: LearnerState
-): number {
-  let xp = 0;
-
-  for (const mod of catalog.theoryModules) {
-    const snap = getModuleSnapshot(mod, state);
-    xp += snap.completedCount * 15;
-    if (snap.status === "Completed") {
-      xp += 50;
-    }
-  }
-
-  for (const project of catalog.practicalProjects) {
-    const snap = getProjectSnapshot(project, state);
-    xp += snap.verifiedCount * 40;
-    if (snap.status === "Completed") {
-      xp += 150;
-    }
-  }
-
-  for (const bridge of catalog.bridgeModules) {
-    const snap = getModuleSnapshot(bridge, state);
-    xp += snap.completedCount * 10;
-    if (snap.status === "Completed") {
-      xp += 25;
-    }
-  }
-
-  for (const session of state.studySessions) {
-    xp += Math.max(1, Math.floor(session.durationMinutes / 5));
-  }
-
-  return xp;
 }
 
 function summarizeState(
@@ -130,7 +91,7 @@ function summarizeState(
     practicalCompletedCount,
     bridgesCompletedCount,
     totalHours: roundHours(totalMinutes),
-    totalXp: computeDerivedXp(catalog, state),
+    totalXp: computeXpBreakdown(catalog, state).totalXp,
     sessionCount: state.studySessions.length,
     weeklyTargetHours: state.settings.weeklyTargetHours,
   };

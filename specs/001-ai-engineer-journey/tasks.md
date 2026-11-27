@@ -163,15 +163,15 @@
 
 ### Tests for User Story 5
 
-- [ ] T043 [P] [US5] Write unit tests for `evaluateGamification` (XP weights, level thresholds, 10x toggle idempotency, XP & achievement reversal on uncheck/session deletion per `data-model.md`) in `tests/unit/gamification.test.ts`
-- [ ] T044 [P] [US5] Write integration & `vitest-axe` accessibility tests for `/achievements` level progress banner, locked/unlocked cards, and live reversal on undo in `tests/integration/achievements.test.tsx`
+- [x] T043 [P] [US5] Write unit tests for `evaluateGamification` (XP weights, level thresholds, 10x toggle idempotency, XP & achievement reversal on uncheck/session deletion per `data-model.md`) in `tests/unit/gamification.test.ts`
+- [x] T044 [P] [US5] Write integration & `vitest-axe` accessibility tests for `/achievements` level progress banner, locked/unlocked cards, and live reversal on undo in `tests/integration/achievements.test.tsx`
 
 ### Implementation for User Story 5
 
-- [ ] T045 [US5] Implement pure `evaluateGamification` engine (XP calculation, level tiers, 12 traceable achievements per `data-model.md` and `contracts/progress-engine.md`) in `src/lib/domain/gamification.ts`
-- [ ] T046 [US5] Synchronize deterministic `achievementUnlockTimestamps` updates (setting timestamp on unlock, clearing when unmet) inside `LearnerStateProvider` in `src/state/learner-state-context.tsx` (depends on T045)
-- [ ] T047 [P] [US5] Build `LevelProgressBanner` and `AchievementCard` components (criteria, progress indicator, earned timestamp) in `src/components/gamification/LevelProgressBanner.tsx` and `src/components/gamification/AchievementCard.tsx`
-- [ ] T048 [US5] Implement Gamification & Achievements page (`/achievements`) in `src/app/achievements/page.tsx` (depends on T046, T047)
+- [x] T045 [US5] Implement pure `evaluateGamification` engine (XP calculation, level tiers, 12 traceable achievements per `data-model.md` and `contracts/progress-engine.md`) in `src/lib/domain/gamification.ts`
+- [x] T046 [US5] Synchronize deterministic `achievementUnlockTimestamps` updates (setting timestamp on unlock, clearing when unmet) inside `LearnerStateProvider` in `src/state/learner-state-context.tsx` (depends on T045)
+- [x] T047 [P] [US5] Build `LevelProgressBanner` and `AchievementCard` components (criteria, progress indicator, earned timestamp) in `src/components/gamification/LevelProgressBanner.tsx` and `src/components/gamification/AchievementCard.tsx`
+- [x] T048 [US5] Implement Gamification & Achievements page (`/achievements`) in `src/app/achievements/page.tsx` (depends on T046, T047)
 
 **Checkpoint**: Authentic, non-duplicable, reversible gamification is live.
 

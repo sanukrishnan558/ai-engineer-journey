@@ -18,6 +18,11 @@ import {
 } from "@/lib/curriculum";
 import { localToday } from "@/lib/domain/dates";
 import {
+  evaluateGamification,
+  syncAchievementUnlockTimestamps,
+  type GamificationSnapshot,
+} from "@/lib/domain/gamification";
+import {
   computeDashboardSummary,
   type DashboardSummary,
 } from "@/lib/domain/progress";
@@ -70,6 +75,7 @@ export interface LearnerStateContextValue {
   readonly catalog: CurriculumCatalog;
   readonly state: LearnerState;
   readonly summary: DashboardSummary;
+  readonly gamification: GamificationSnapshot;
   readonly isHydrated: boolean;
   readonly storageStatus: StorageStatus;
   readonly storageError: StorageErrorInfo | null;
@@ -220,7 +226,16 @@ export function LearnerStateProvider({
         return { ok: false, error: "Requested state change is invalid." };
       }
 
-      const validated = safeParseLearnerState(nextState);
+      const syncedState: LearnerState = {
+        ...nextState,
+        achievementUnlockTimestamps: syncAchievementUnlockTimestamps(
+          CURRICULUM_CATALOG,
+          nextState,
+          nextState.lastUpdatedAt
+        ),
+      };
+
+      const validated = safeParseLearnerState(syncedState);
       if (!validated.success) {
         return {
           ok: false,
@@ -611,12 +626,17 @@ export function LearnerStateProvider({
     () => computeDashboardSummary(CURRICULUM_CATALOG, state, effectiveDate),
     [state, effectiveDate]
   );
+  const gamification = useMemo(
+    () => evaluateGamification(CURRICULUM_CATALOG, state, effectiveDate),
+    [state, effectiveDate]
+  );
 
   const value: LearnerStateContextValue = useMemo(
     () => ({
       catalog: CURRICULUM_CATALOG,
       state,
       summary,
+      gamification,
       isHydrated: storageStatus !== "loading",
       storageStatus,
       storageError,
@@ -639,6 +659,7 @@ export function LearnerStateProvider({
     [
       state,
       summary,
+      gamification,
       storageStatus,
       storageError,
       persistenceError,

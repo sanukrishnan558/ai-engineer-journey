@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Compass, FolderGit2, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Flame,
+  FolderGit2,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
 import { ContinueLearningCard } from "@/components/dashboard/ContinueLearningCard";
 import { SummaryStatCard } from "@/components/dashboard/SummaryStatCard";
 import { WeeklyPaceCard } from "@/components/dashboard/WeeklyPaceCard";
@@ -19,7 +27,7 @@ function statusBadgeClass(status: DeliverableStatus): string {
 }
 
 export default function DashboardPage() {
-  const { summary, state } = useLearnerState();
+  const { summary, gamification, state } = useLearnerState();
 
   const isCleanInitialState =
     summary.overallCoreProgressPct === 0 &&
@@ -284,6 +292,74 @@ export default function DashboardPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section
+        aria-labelledby="gamification-summary-heading"
+        className="card-surface flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accentXp/40 bg-accentXp/15 text-accentXp">
+            <Trophy className="h-5 w-5" aria-hidden={true} />
+          </div>
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2
+                id="gamification-summary-heading"
+                className="text-sm font-semibold text-textPrimary"
+              >
+                XP, Achievements &amp; Study Streak
+              </h2>
+              <span className="rounded-full border border-accentXp/40 bg-accentXp/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accentXp">
+                Level {gamification.currentLevel} · {gamification.levelTitle}
+              </span>
+            </div>
+            <p className="text-xs text-textMuted">
+              Derived strictly from verified concepts, project checks, and
+              recorded study sessions.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <dl className="flex flex-wrap items-center gap-3 text-xs">
+            <div className="elevated-surface px-3 py-2">
+              <dt className="text-[11px] text-textMuted">Total XP</dt>
+              <dd className="font-mono font-bold text-accentXp">
+                {gamification.totalXp.toLocaleString()} XP
+              </dd>
+            </div>
+            <div className="elevated-surface px-3 py-2">
+              <dt className="text-[11px] text-textMuted">Achievements</dt>
+              <dd className="font-mono font-bold text-textPrimary">
+                {gamification.unlockedCount} / {gamification.totalAchievements}
+              </dd>
+            </div>
+            <div className="elevated-surface px-3 py-2">
+              <dt className="flex items-center gap-1 text-[11px] text-textMuted">
+                <Flame
+                  className="h-3 w-3 text-accentBridge"
+                  aria-hidden={true}
+                />
+                <span>Streak</span>
+              </dt>
+              <dd className="font-mono font-bold text-textPrimary">
+                {gamification.streak.currentStreakDays}d{" "}
+                <span className="font-normal text-textMuted">
+                  (best {gamification.streak.longestStreakDays}d)
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          <Link
+            href="/achievements"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-borderStrong bg-elevated px-3.5 py-2 text-xs font-semibold text-textPrimary transition-colors hover:border-accentXp/50"
+          >
+            <span>View Achievements</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden={true} />
+          </Link>
+        </div>
       </section>
 
       <section

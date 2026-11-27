@@ -95,7 +95,7 @@ describe("Progressive Practical Projects Page (US3)", () => {
 
   it("toggles acceptance checks with completion/reversal and updates dashboard metrics", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const today = localToday();
 
     const { container } = render(
@@ -158,7 +158,7 @@ describe("Progressive Practical Projects Page (US3)", () => {
 
   it("validates/saves GitHub link, evidence summary, notes, and logs project study sessions", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const today = localToday();
 
     render(

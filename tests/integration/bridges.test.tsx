@@ -107,7 +107,7 @@ describe("Optional Prerequisite Bridges Domain & Page (US4)", () => {
 
   it("renders B01-B04 with Awareness-only note, supports concept completion/reversal, and keeps core progress at 0%", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const today = localToday();
 
     const { container } = render(
@@ -178,7 +178,7 @@ describe("Optional Prerequisite Bridges Domain & Page (US4)", () => {
 
   it("supports bridge notes, resources, and search/status filtering on /bridges", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const today = localToday();
 
     render(

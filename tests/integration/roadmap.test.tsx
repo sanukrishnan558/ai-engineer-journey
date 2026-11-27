@@ -45,7 +45,7 @@ function DashboardSummaryProbe() {
 describe("Core Theory Roadmap Page (US2)", () => {
   it("renders all 12 core theory modules with 0% initial state and supports search & status filtering", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     const { container } = render(
       <LearnerStateProvider repository={repo} referenceDate="2026-11-27">
@@ -93,7 +93,7 @@ describe("Core Theory Roadmap Page (US2)", () => {
 
   it("expands T01, toggles concepts with completion/reversal, and updates dashboard metrics", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const today = localToday();
 
     const { container } = render(
@@ -157,7 +157,7 @@ describe("Core Theory Roadmap Page (US2)", () => {
 
   it("saves notes, validates/manages resources, and logs/validates study sessions", async () => {
     const repo = new InMemoryRepository();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const today = localToday();
 
     render(
