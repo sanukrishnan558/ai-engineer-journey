@@ -123,15 +123,15 @@
 
 ### Tests for User Story 7
 
-- [ ] T035 [P] [US7] Write unit tests for `BackupEnvelope` v1 validation against `contracts/backup-schema.json`, malformed/unknown-ID rejection, future `StudySession.date > localToday()` rejection, `LearnerSettings.weeklyTargetHours` range (`0.5..80`) validation, and `computeImportPreview` diff summary in `tests/unit/backup-validation.test.ts`
-- [ ] T036 [P] [US7] Write integration & `vitest-axe` accessibility tests for `WeeklyTargetForm` (`0.5..80` validation + Dashboard sync), JSON Export, Import Preview modal (cancel vs. explicit confirm), and Reset confirmation dialog in `tests/integration/data-management.test.tsx`
+- [x] T035 [P] [US7] Write unit tests for `BackupEnvelope` v1 validation against `contracts/backup-schema.json`, malformed/unknown-ID rejection, future `StudySession.date > localToday()` rejection, `LearnerSettings.weeklyTargetHours` range (`0.5..80`) validation, and `computeImportPreview` diff summary in `tests/unit/backup-validation.test.ts`
+- [x] T036 [P] [US7] Write integration & `vitest-axe` accessibility tests for `WeeklyTargetForm` (`0.5..80` validation + Dashboard sync), JSON Export, Import Preview modal (cancel vs. explicit confirm), and Reset confirmation dialog in `tests/integration/data-management.test.tsx`
 
 ### Implementation for User Story 7
 
-- [ ] T037 [P] [US7] Implement `BackupEnvelope` serialization and Zod validation (`unknown` input → validated `LearnerState` matching `contracts/backup-schema.json`, plus `.superRefine` rejecting `StudySession.date > localToday()` using `src/lib/domain/dates.ts`) in `src/lib/models/backup.ts`
-- [ ] T038 [P] [US7] Implement pure `computeImportPreview` diff selector (`contracts/progress-engine.md`) in `src/lib/domain/import-preview.ts`
-- [ ] T039 [P] [US7] Build accessible `ImportPreviewDialog` (current vs. backup vs. replacement impact summary) and `ResetConfirmDialog` modals with focus trap and Escape handling in `src/components/data-management/ImportPreviewDialog.tsx` and `src/components/data-management/ResetConfirmDialog.tsx`
-- [ ] T040 [US7] Build `WeeklyTargetForm` (`LearnerSettings.weeklyTargetHours` per `data-model.md`, default `4.0`, range `0.5..80`) and `BackupControls` (Export JSON, Import file dropzone, Reset button) and implement `/settings` in `src/components/data-management/WeeklyTargetForm.tsx`, `src/components/data-management/BackupControls.tsx`, and `src/app/settings/page.tsx` (depends on T037, T038, T039)
+- [x] T037 [P] [US7] Implement `BackupEnvelope` serialization and Zod validation (`unknown` input → validated `LearnerState` matching `contracts/backup-schema.json`, plus `.superRefine` rejecting `StudySession.date > localToday()` using `src/lib/domain/dates.ts`) in `src/lib/models/backup.ts`
+- [x] T038 [P] [US7] Implement pure `computeImportPreview` diff selector (`contracts/progress-engine.md`) in `src/lib/domain/import-preview.ts`
+- [x] T039 [P] [US7] Build accessible `ImportPreviewDialog` (current vs. backup vs. replacement impact summary) and `ResetConfirmDialog` modals with focus trap and Escape handling in `src/components/data-management/ImportPreviewDialog.tsx` and `src/components/data-management/ResetConfirmDialog.tsx`
+- [x] T040 [US7] Build `WeeklyTargetForm` (`LearnerSettings.weeklyTargetHours` per `data-model.md`, default `4.0`, range `0.5..80`) and `BackupControls` (Export JSON, Import file dropzone, Reset button) and implement `/settings` in `src/components/data-management/WeeklyTargetForm.tsx`, `src/components/data-management/BackupControls.tsx`, and `src/app/settings/page.tsx` (depends on T037, T038, T039)
 
 **Checkpoint**: All P1 core requirements (including local-first data safety) are complete.
 
