@@ -145,11 +145,11 @@
 
 ### Tests for User Story 4
 
-- [ ] T041 [P] [US4] Write unit and integration tests verifying `B01`–`B04` independent completion, Awareness-only note visibility, and zero impact on `1/17` Overall Core Progress in `tests/integration/bridges.test.tsx`
+- [x] T041 [P] [US4] Write unit and integration tests verifying `B01`–`B04` independent completion, Awareness-only note visibility, and zero impact on `1/17` Overall Core Progress in `tests/integration/bridges.test.tsx`
 
 ### Implementation for User Story 4
 
-- [ ] T042 [US4] Implement Optional Prerequisite Bridges page (`/bridges`) reusing shared `ModuleCard` (`src/components/shared/ModuleCard.tsx`) for `B01`–`B04` with optional-track badge and Awareness-only callout in `src/app/bridges/page.tsx` (depends on T028)
+- [x] T042 [US4] Implement Optional Prerequisite Bridges page (`/bridges`) reusing shared `ModuleCard` (`src/components/shared/ModuleCard.tsx`) for `B01`–`B04` with optional-track badge and Awareness-only callout in `src/app/bridges/page.tsx` (depends on T028)
 
 **Checkpoint**: Optional Prerequisite Bridges track independently without distorting core metrics.
 
