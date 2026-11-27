@@ -202,9 +202,9 @@
 
 **Purpose**: Real browser persistence durability tests, responsive `320px`/desktop layout checks, and full Spec Kit quality gate execution.
 
-- [ ] T054 [P] Write Playwright E2E suite verifying initial clean state, theory/practical independence, XP anti-duplication/reversal, JSON Export → Confirmed Reset → Import Preview → Restore, and IndexedDB durability across browser refresh in `tests/e2e/learning-journey.spec.ts`
-- [ ] T055 [P] Write Playwright E2E responsive (`320px` mobile and `1280px` desktop) and keyboard-navigation / zero-horizontal-overflow test suite in `tests/e2e/responsive-a11y.spec.ts`
-- [ ] T056 Run full verification gates (`npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build`, `npm run test:e2e`) and validate all scenarios in `specs/001-ai-engineer-journey/quickstart.md`
+- [x] T054 [P] Write Playwright E2E suite verifying initial clean state, theory/practical independence, XP anti-duplication/reversal, JSON Export → Confirmed Reset → Import Preview → Restore, and IndexedDB durability across browser refresh in `tests/e2e/learning-journey.spec.ts`
+- [x] T055 [P] Write Playwright E2E responsive (`320px` mobile and `1280px` desktop) and keyboard-navigation / zero-horizontal-overflow test suite in `tests/e2e/responsive-a11y.spec.ts`
+- [x] T056 Run full verification gates (`npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build`, `npm run test:e2e`) and validate all scenarios in `specs/001-ai-engineer-journey/quickstart.md`
 
 ---
 
