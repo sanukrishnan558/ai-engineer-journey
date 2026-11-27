@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CheckCircle2, Clock, SlidersHorizontal } from "lucide-react";
+import { BarChart3, CheckCircle2, Clock, SlidersHorizontal } from "lucide-react";
 
 export interface WeeklyPaceCardProps {
   readonly weeklyTargetHours: number;
@@ -109,13 +109,22 @@ export function WeeklyPaceCard({
               : `${remainingWeeklyHours.toFixed(1)} hours left to reach your weekly goal.`}
         </p>
 
-        <Link
-          href="/settings"
-          className="inline-flex items-center gap-1.5 font-semibold text-accentTheory transition-colors hover:text-textPrimary"
-        >
-          <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden={true} />
-          <span>Adjust target</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/analytics"
+            className="inline-flex items-center gap-1.5 font-semibold text-accentTheory transition-colors hover:text-textPrimary"
+          >
+            <BarChart3 className="h-3.5 w-3.5" aria-hidden={true} />
+            <span>Inspect Analytics</span>
+          </Link>
+          <Link
+            href="/settings"
+            className="inline-flex items-center gap-1.5 font-semibold text-accentTheory transition-colors hover:text-textPrimary"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden={true} />
+            <span>Adjust target</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

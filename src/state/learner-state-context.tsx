@@ -74,6 +74,7 @@ export interface AddStudySessionInput {
 export interface LearnerStateContextValue {
   readonly catalog: CurriculumCatalog;
   readonly state: LearnerState;
+  readonly referenceDate: string;
   readonly summary: DashboardSummary;
   readonly gamification: GamificationSnapshot;
   readonly isHydrated: boolean;
@@ -635,6 +636,7 @@ export function LearnerStateProvider({
     () => ({
       catalog: CURRICULUM_CATALOG,
       state,
+      referenceDate: effectiveDate,
       summary,
       gamification,
       isHydrated: storageStatus !== "loading",
@@ -658,6 +660,7 @@ export function LearnerStateProvider({
     }),
     [
       state,
+      effectiveDate,
       summary,
       gamification,
       storageStatus,

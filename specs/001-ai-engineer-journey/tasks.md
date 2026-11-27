@@ -185,14 +185,14 @@
 
 ### Tests for User Story 6
 
-- [ ] T049 [P] [US6] Write unit tests for `computeAnalyticsSummary` (Theory vs. Practical split, Monday–Sunday weekly binning, `YYYY-MM` monthly binning, zero-history empty outputs per `contracts/progress-engine.md`) in `tests/unit/analytics.test.ts`
-- [ ] T050 [P] [US6] Write integration & `vitest-axe` accessibility tests for `/analytics` honest empty states and Recharts visualization containers in `tests/integration/analytics.test.tsx`
+- [x] T049 [P] [US6] Write unit tests for `computeAnalyticsSummary` (Theory vs. Practical split, Monday–Sunday weekly binning, `YYYY-MM` monthly binning, zero-history empty outputs per `contracts/progress-engine.md`) in `tests/unit/analytics.test.ts`
+- [x] T050 [P] [US6] Write integration & `vitest-axe` accessibility tests for `/analytics` honest empty states and Recharts visualization containers in `tests/integration/analytics.test.tsx`
 
 ### Implementation for User Story 6
 
-- [ ] T051 [US6] Implement pure `computeAnalyticsSummary` aggregator (`contracts/progress-engine.md`) in `src/lib/domain/analytics.ts`
-- [ ] T052 [P] [US6] Build responsive Recharts components (`TheoryVsPracticalChart`, `WeeklyActivityChart`, `MonthlyActivityChart`, `BreakdownCharts` with `min-w-0`, fixed heights, zero-state panels, and accessible summary captions) in `src/components/analytics/AnalyticsCharts.tsx`
-- [ ] T053 [US6] Implement Analytics page (`/analytics`) wiring `computeAnalyticsSummary` and chart components in `src/app/analytics/page.tsx` (depends on T051, T052)
+- [x] T051 [US6] Implement pure `computeAnalyticsSummary` aggregator (`contracts/progress-engine.md`) in `src/lib/domain/analytics.ts`
+- [x] T052 [P] [US6] Build responsive Recharts components (`TheoryVsPracticalChart`, `WeeklyActivityChart`, `MonthlyActivityChart`, `BreakdownCharts` with `min-w-0`, fixed heights, zero-state panels, and accessible summary captions) in `src/components/analytics/AnalyticsCharts.tsx`
+- [x] T053 [US6] Implement Analytics page (`/analytics`) wiring `computeAnalyticsSummary` and chart components in `src/app/analytics/page.tsx` (depends on T051, T052)
 
 **Checkpoint**: All 7 user stories are implemented and independently tested.
 
