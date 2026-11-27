@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-engineer-journey.local/schemas/backup-v1.json",
+  "title": "AI Engineer Journey Backup Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["appId", "schemaVersion", "exportedAt", "state"],
+  "properties": {
+    "appId": {
+      "const": "ai-engineer-journey"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settings",
+        "moduleProgress",
+        "projectProgress",
+        "studySessions",
+        "achievementUnlockTimestamps",
+        "lastUpdatedAt"
+      ],
+      "properties": {
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["weeklyTargetHours"],
+          "properties": {
+            "weeklyTargetHours": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 80
+            }
+          }
+        },
+        "moduleProgress": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "moduleId",
+              "completedConceptIds",
+              "notes",
+              "resources",
+              "updatedAt"
+            ],
+            "properties": {
+              "moduleId": {
+                "type": "string",
+                "pattern": "^(T(0[1-9]|1[0-2])|B0[1-4])$"
+              },
+              "completedConceptIds": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "notes": { "type": "string", "maxLength": 20000 },
+              "resources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "title", "url", "createdAt"],
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+                    "url": { "type": "string", "pattern": "^https?://" },
+                    "createdAt": { "type": "string", "format": "date-time" }
+                  }
+                }
+              },
+              "updatedAt": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "projectProgress": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "projectId",
+              "verifiedCheckIds",
+              "notes",
+              "evidenceSummary",
+              "githubUrl",
+              "updatedAt"
+            ],
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "pattern": "^P0[1-5]$"
+              },
+              "verifiedCheckIds": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "notes": { "type": "string", "maxLength": 20000 },
+              "evidenceSummary": { "type": "string", "maxLength": 10000 },
+              "githubUrl": {
+                "type": "string",
+                "pattern": "^(|https?://.+)$"
+              },
+              "updatedAt": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "studySessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "targetType",
+              "targetId",
+              "date",
+              "durationMinutes",
+              "summaryNote",
+              "createdAt"
+            ],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "targetType": { "enum": ["theory", "project", "bridge"] },
+              "targetId": {
+                "type": "string",
+                "pattern": "^(T(0[1-9]|1[0-2])|B0[1-4]|P0[1-5])$"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "durationMinutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1440
+              },
+              "summaryNote": { "type": "string", "maxLength": 1000 },
+              "createdAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "achievementUnlockTimestamps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "lastUpdatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

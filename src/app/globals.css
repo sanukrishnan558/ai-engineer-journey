@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* Dark-first SaaS palette — all foreground tokens meet WCAG 2.1 AA (>= 4.5:1) against surfaces */
+  --bg-canvas: #070b14;
+  --bg-surface: #0f1626;
+  --bg-elevated: #172036;
+  --border-subtle: #24304d;
+  --border-strong: #36476e;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-theory: #38bdf8;
+  --accent-practical: #34d399;
+  --accent-bridge: #fbbf24;
+  --accent-xp: #a78bfa;
+  --accent-danger: #f87171;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-theory);
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .card-surface {
+    @apply rounded-2xl border border-borderSubtle bg-surface/95 shadow-lg shadow-black/25;
+  }
+
+  .elevated-surface {
+    @apply rounded-xl border border-borderSubtle bg-elevated/90;
+  }
+}
