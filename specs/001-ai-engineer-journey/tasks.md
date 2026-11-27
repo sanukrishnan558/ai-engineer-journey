@@ -102,14 +102,14 @@
 
 ### Tests for User Story 3
 
-- [ ] T030 [P] [US3] Write unit tests verifying `T01`–`T12` completion never advances `P01`–`P05`, proportional acceptance-check progress, and `ProjectProgressRecord.githubUrl` validation in `tests/unit/practical-projects.test.ts`
-- [ ] T031 [P] [US3] Write integration & `vitest-axe` accessibility tests for `/projects` progression view, acceptance-check toggling, GitHub link/evidence saving, and session logging in `tests/integration/projects.test.tsx`
+- [x] T030 [P] [US3] Write unit tests verifying `T01`–`T12` completion never advances `P01`–`P05`, proportional acceptance-check progress, and `ProjectProgressRecord.githubUrl` validation in `tests/unit/practical-projects.test.ts`
+- [x] T031 [P] [US3] Write integration & `vitest-axe` accessibility tests for `/projects` progression view, acceptance-check toggling, GitHub link/evidence saving, and session logging in `tests/integration/projects.test.tsx`
 
 ### Implementation for User Story 3
 
-- [ ] T032 [P] [US3] Build `AcceptanceChecklist` (`ProjectProgressRecord.verifiedCheckIds` per `data-model.md`) and `EvidenceForm` (`ProjectProgressRecord.notes`, `ProjectProgressRecord.evidenceSummary`, `ProjectProgressRecord.githubUrl` per `data-model.md`) in `src/components/projects/AcceptanceChecklist.tsx` and `src/components/projects/EvidenceForm.tsx`
-- [ ] T033 [US3] Build `ProjectJourneyCard` combining sample build details, `AcceptanceChecklist`, `EvidenceForm`, and shared `SessionLogger` (`src/components/shared/SessionLogger.tsx`, `targetType: "project"`) in `src/components/projects/ProjectJourneyCard.tsx` (depends on T027, T032)
-- [ ] T034 [US3] Implement Practical Projects page (`/projects`) displaying `P01`–`P05` and the workbook progression note in `src/app/projects/page.tsx` (depends on T033)
+- [x] T032 [P] [US3] Build `AcceptanceChecklist` (`ProjectProgressRecord.verifiedCheckIds` per `data-model.md`) and `EvidenceForm` (`ProjectProgressRecord.notes`, `ProjectProgressRecord.evidenceSummary`, `ProjectProgressRecord.githubUrl` per `data-model.md`) in `src/components/projects/AcceptanceChecklist.tsx` and `src/components/projects/EvidenceForm.tsx`
+- [x] T033 [US3] Build `ProjectJourneyCard` combining sample build details, `AcceptanceChecklist`, `EvidenceForm`, and shared `SessionLogger` (`src/components/shared/SessionLogger.tsx`, `targetType: "project"`) in `src/components/projects/ProjectJourneyCard.tsx` (depends on T027, T032)
+- [x] T034 [US3] Implement Practical Projects page (`/projects`) displaying `P01`–`P05` and the workbook progression note in `src/app/projects/page.tsx` (depends on T033)
 
 **Checkpoint**: All P1 curriculum tracking stories (Dashboard, Theory Roadmap, Practical Projects) are complete.
 
