@@ -80,15 +80,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T024 [P] [US2] Write unit tests for module status transitions (`Not Started` ↔ `In Progress` ↔ `Completed`), `ResourceLink.url` validation, and `StudySession.durationMinutes` / `StudySession.date` validation (including rejecting future dates `> localToday()`) in `tests/unit/theory-roadmap.test.ts`
-- [ ] T025 [P] [US2] Write integration & `vitest-axe` accessibility tests for `/roadmap` search/status filtering, concept toggling, notes, resource add/delete, and session logging in `tests/integration/roadmap.test.tsx`
+- [x] T024 [P] [US2] Write unit tests for module status transitions (`Not Started` ↔ `In Progress` ↔ `Completed`), `ResourceLink.url` validation, and `StudySession.durationMinutes` / `StudySession.date` validation (including rejecting future dates `> localToday()`) in `tests/unit/theory-roadmap.test.ts`
+- [x] T025 [P] [US2] Write integration & `vitest-axe` accessibility tests for `/roadmap` search/status filtering, concept toggling, notes, resource add/delete, and session logging in `tests/integration/roadmap.test.tsx`
 
 ### Implementation for User Story 2
 
-- [ ] T026 [P] [US2] Build `ConceptChecklist` (`ModuleProgressRecord.completedConceptIds` per `data-model.md`) and `NotesEditor` (`ModuleProgressRecord.notes` per `data-model.md`) in `src/components/roadmap/ConceptChecklist.tsx` and `src/components/roadmap/NotesEditor.tsx`
-- [ ] T027 [P] [US2] Build `ResourceManager` (`ResourceLink.title`, `ResourceLink.url` per `data-model.md`) in `src/components/roadmap/ResourceManager.tsx` and shared `SessionLogger` (`StudySession.targetType`, `StudySession.targetId`, `StudySession.date`, `StudySession.durationMinutes`, `StudySession.summaryNote` per `data-model.md`) in `src/components/shared/SessionLogger.tsx`
-- [ ] T028 [US2] Build shared expandable `ModuleCard` component displaying ID, topic, concepts, tools, status badge, progress bar, and sub-panels in `src/components/shared/ModuleCard.tsx` (depends on T026, T027)
-- [ ] T029 [US2] Implement Core Theory Roadmap page (`/roadmap`) with status filter tabs (`All`, `Not Started`, `In Progress`, `Completed`) and search in `src/app/roadmap/page.tsx` (depends on T028)
+- [x] T026 [P] [US2] Build `ConceptChecklist` (`ModuleProgressRecord.completedConceptIds` per `data-model.md`) and `NotesEditor` (`ModuleProgressRecord.notes` per `data-model.md`) in `src/components/roadmap/ConceptChecklist.tsx` and `src/components/roadmap/NotesEditor.tsx`
+- [x] T027 [P] [US2] Build `ResourceManager` (`ResourceLink.title`, `ResourceLink.url` per `data-model.md`) in `src/components/roadmap/ResourceManager.tsx` and shared `SessionLogger` (`StudySession.targetType`, `StudySession.targetId`, `StudySession.date`, `StudySession.durationMinutes`, `StudySession.summaryNote` per `data-model.md`) in `src/components/shared/SessionLogger.tsx`
+- [x] T028 [US2] Build shared expandable `ModuleCard` component displaying ID, topic, concepts, tools, status badge, progress bar, and sub-panels in `src/components/shared/ModuleCard.tsx` (depends on T026, T027)
+- [x] T029 [US2] Implement Core Theory Roadmap page (`/roadmap`) with status filter tabs (`All`, `Not Started`, `In Progress`, `Completed`) and search in `src/app/roadmap/page.tsx` (depends on T028)
 
 **Checkpoint**: User Stories 1 and 2 work together and independently.
 
