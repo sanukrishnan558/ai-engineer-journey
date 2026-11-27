@@ -20,6 +20,22 @@
   --accent-bridge: #fbbf24;
   --accent-xp: #a78bfa;
   --accent-danger: #f87171;
+
+  --rgb-canvas: 7 11 20;
+  --rgb-surface: 15 22 38;
+  --rgb-elevated: 23 32 54;
+  --rgb-border-subtle: 36 48 77;
+  --rgb-border-strong: 54 71 110;
+
+  --rgb-text-primary: 248 250 252;
+  --rgb-text-secondary: 203 213 225;
+  --rgb-text-muted: 148 163 184;
+
+  --rgb-accent-theory: 56 189 248;
+  --rgb-accent-practical: 52 211 153;
+  --rgb-accent-bridge: 251 191 36;
+  --rgb-accent-xp: 167 139 250;
+  --rgb-accent-danger: 248 113 113;
 }
 
 html,

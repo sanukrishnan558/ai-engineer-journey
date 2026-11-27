@@ -59,14 +59,14 @@
 
 ### Tests for User Story 1
 
-- [ ] T019 [P] [US1] Write unit tests for `computeDashboardSummary` (`1/17` unweighted mean, `1/12` Theory, `1/5` Practical, `17`-item status counts, `max(0, weeklyTargetHours - actualWeeklyHours)` clamping, Continue Learning priority, and foundational curriculum `nextMilestone` selection) in `tests/unit/progress.test.ts`
-- [ ] T020 [P] [US1] Write component integration & `vitest-axe` accessibility tests for Dashboard clean initial state and active weekly pace rendering in `tests/integration/dashboard.test.tsx`
+- [x] T019 [P] [US1] Write unit tests for `computeDashboardSummary` (`1/17` unweighted mean, `1/12` Theory, `1/5` Practical, `17`-item status counts, `max(0, weeklyTargetHours - actualWeeklyHours)` clamping, Continue Learning priority, and foundational curriculum `nextMilestone` selection) in `tests/unit/progress.test.ts`
+- [x] T020 [P] [US1] Write component integration & `vitest-axe` accessibility tests for Dashboard clean initial state and active weekly pace rendering in `tests/integration/dashboard.test.tsx`
 
 ### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Build accessible SVG `ProgressRing` (`role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) and `SummaryStatCard` components in `src/components/dashboard/ProgressRing.tsx` and `src/components/dashboard/SummaryStatCard.tsx`
-- [ ] T022 [P] [US1] Build `WeeklyPaceCard` (target, actual, non-negative remaining hours) and `ContinueLearningCard` (active/next deliverable & foundational curriculum `nextMilestone` independent of `US5`) in `src/components/dashboard/WeeklyPaceCard.tsx` and `src/components/dashboard/ContinueLearningCard.tsx`
-- [ ] T023 [US1] Implement Learning Dashboard page wiring `computeDashboardSummary` and dashboard cards in `src/app/page.tsx` (depends on T021, T022)
+- [x] T021 [P] [US1] Build accessible SVG `ProgressRing` (`role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) and `SummaryStatCard` components in `src/components/dashboard/ProgressRing.tsx` and `src/components/dashboard/SummaryStatCard.tsx`
+- [x] T022 [P] [US1] Build `WeeklyPaceCard` (target, actual, non-negative remaining hours) and `ContinueLearningCard` (active/next deliverable & foundational curriculum `nextMilestone` independent of `US5`) in `src/components/dashboard/WeeklyPaceCard.tsx` and `src/components/dashboard/ContinueLearningCard.tsx`
+- [x] T023 [US1] Implement Learning Dashboard page wiring `computeDashboardSummary` and dashboard cards in `src/app/page.tsx` (depends on T021, T022)
 
 **Checkpoint**: User Story 1 (MVP Dashboard) is functional and independently testable.
 
